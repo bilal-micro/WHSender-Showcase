@@ -1,5 +1,14 @@
 # WHSender — Public Architecture & Documentation Showcase
 
+<p align="center">
+  <img src="https://img.shields.io/badge/Architecture-Showcase-4F46E5?style=for-the-badge" alt="Architecture Showcase" height="28">
+  <img src="https://img.shields.io/badge/Django-DRF-092E20?style=for-the-badge&amp;logo=django&amp;logoColor=white" alt="Django REST Framework" height="28">
+  <img src="https://img.shields.io/badge/Go-Session_Bridge-00ADD8?style=for-the-badge&amp;logo=go&amp;logoColor=white" alt="Go Session Bridge" height="28">
+  <img src="https://img.shields.io/badge/PostgreSQL-Pooled-4169E1?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white" alt="PostgreSQL" height="28">
+  <img src="https://img.shields.io/badge/Redis-Broker_%26_Cache-DC382D?style=for-the-badge&amp;logo=redis&amp;logoColor=white" alt="Redis Broker and Cache" height="28">
+  <img src="https://img.shields.io/badge/License-Proprietary-475569?style=for-the-badge" alt="Proprietary License" height="28">
+</p>
+
 **Public Architecture & Documentation Showcase — Proprietary source code is hosted privately.**
 
 WHSender is a multi-tenant WhatsApp messaging, automation, and live-support
