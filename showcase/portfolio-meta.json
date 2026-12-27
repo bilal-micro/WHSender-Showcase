@@ -1,0 +1,56 @@
+{
+  "name": "WHSender",
+  "tagline": "Multi-tenant WhatsApp messaging, automation and live-support platform",
+  "description": "WHSender architecture showcase: multi-tenant WhatsApp messaging, automation and live-support platform with gateway, queues, and dual-channel design.",
+  "topics": [
+    "architecture",
+    "microservices",
+    "whatsapp",
+    "messaging-platform",
+    "system-design",
+    "api-gateway",
+    "celery",
+    "redis",
+    "postgresql",
+    "documentation"
+  ],
+  "highlights": [
+    "Identity-aware API gateway with credential verification, subscription gating, and tenant context injection",
+    "Dual-channel WhatsApp architecture combining Meta Cloud API and a Go session bridge behind one normalized inbox and flow engine",
+    "Two separate Redis instances for non-evicting task brokering and disposable caching, pub/sub, locks, and pacing state",
+    "Dedicated chatbot database cluster with transaction-mode connection pooling and DDL migration bypass",
+    "Isolated live-webhook queue with fair scheduling, deduplication locks, retry store, and scheduled recovery",
+    "Conceptual backup, restore, retention, graceful drain, health monitoring, and decoupled log streaming architecture"
+  ],
+  "tech_stack": {
+    "backend": [
+      "Django",
+      "Django REST Framework",
+      "Django Channels",
+      "Go"
+    ],
+    "data": [
+      "PostgreSQL",
+      "PgBouncer",
+      "Redis",
+      "SQLite"
+    ],
+    "messaging_and_async": [
+      "Celery",
+      "Meta Cloud API",
+      "Go Session Bridge"
+    ],
+    "frontend": [
+      "React",
+      "Vite",
+      "Expo / React Native"
+    ],
+    "infrastructure": [
+      "Docker",
+      "Edge reverse proxy",
+      "S3-compatible object storage"
+    ]
+  },
+  "license": "All Rights Reserved — Public Architecture & Documentation Showcase",
+  "disclaimer": "Documentation-only architecture showcase. No proprietary source code, credentials, client data, or production runbooks are included. All examples use sanitized placeholders."
+}

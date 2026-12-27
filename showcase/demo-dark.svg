@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http&#58;//www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">WHSender architecture showcase</title>
+  <desc id="desc">Conceptual flow from clients through an edge proxy and identity gateway to core services, a Go session bridge, dual Redis instances, pooled PostgreSQL, and the Meta Cloud API.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L0,6 L9,3 z" fill="#94a3b8"/>
+    </marker>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1220"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .title { font-family: Inter, Segoe UI, Helvetica, Arial, sans-serif; font-size: 26px; font-weight: 700; fill: #f1f5f9; }
+    .subtitle { font-family: Inter, Segoe UI, Helvetica, Arial, sans-serif; font-size: 14px; fill: #94a3b8; }
+    .legend { font-family: Inter, Segoe UI, Helvetica, Arial, sans-serif; font-size: 12px; fill: #94a3b8; }
+    .node-title { font-family: Inter, Segoe UI, Helvetica, Arial, sans-serif; font-size: 15px; font-weight: 600; fill: #f8fafc; }
+    .node-sub { font-family: Inter, Segoe UI, Helvetica, Arial, sans-serif; font-size: 11.5px; fill: #cbd5e1; }
+    .edge-label { font-family: Inter, Segoe UI, Helvetica, Arial, sans-serif; font-size: 11px; fill: #94a3b8; }
+    .footer { font-family: Inter, Segoe UI, Helvetica, Arial, sans-serif; font-size: 12px; fill: #94a3b8; }
+    .connector { stroke: #334155; stroke-width: 2; fill: none; }
+    .flow { stroke: #60a5fa; stroke-width: 2.5; fill: none; stroke-dasharray: 8 10; stroke-linecap: round; animation: flowDash 1.5s linear infinite; }
+    .flow-purple { stroke: #a78bfa; stroke-width: 2.5; fill: none; stroke-dasharray: 8 10; stroke-linecap: round; animation: flowDash 1.8s linear infinite; }
+    .flow-orange { stroke: #fb923c; stroke-width: 2.5; fill: none; stroke-dasharray: 8 10; stroke-linecap: round; animation: flowDash 2.1s linear infinite; }
+    .pulse { animation: pulseGlow 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .client { fill: #1e3a5f; stroke: #4dabf7; stroke-width: 2; }
+    .edge { fill: #14532d; stroke: #51cf66; stroke-width: 2; }
+    .service { fill: #312e81; stroke: #9775fa; stroke-width: 2; }
+    .data { fill: #7c2d12; stroke: #ff922b; stroke-width: 2; }
+    .external { fill: #1f2937; stroke: #adb5bd; stroke-width: 2; }
+    .dot-blue { fill: #4dabf7; }
+    .dot-green { fill: #51cf66; }
+    .dot-purple { fill: #9775fa; }
+    .dot-orange { fill: #ff922b; }
+    @keyframes flowDash { to { stroke-dashoffset: -36; } }
+    @keyframes pulseGlow { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .flow, .flow-purple, .flow-orange, .pulse { animation: none; }
+    }
+  </style>
+
+  <rect x="0" y="0" width="1200" height="420" rx="18" fill="url(#bg)"/>
+  <rect x="16" y="16" width="1168" height="388" rx="14" fill="none" stroke="#1f2937" stroke-width="1"/>
+
+  <text x="44" y="48" class="title">WHSender — Architecture Showcase</text>
+  <text x="44" y="72" class="subtitle">Clients → Edge Proxy → Identity &amp; API Gateway → Core Services &amp; Session Bridge → Data &amp; Channels</text>
+
+  <g>
+    <circle cx="52" cy="96" r="5" class="dot-blue"/>
+    <text x="64" y="100" class="legend">Clients</text>
+    <circle cx="132" cy="96" r="5" class="dot-green"/>
+    <text x="144" y="100" class="legend">Edge / Gateway</text>
+    <circle cx="252" cy="96" r="5" class="dot-purple"/>
+    <text x="264" y="100" class="legend">Core Services</text>
+    <circle cx="362" cy="96" r="5" class="dot-orange"/>
+    <text x="374" y="100" class="legend">Data / Channels</text>
+  </g>
+
+  <!-- Connectors -->
+  <path d="M194 210 L246 210" class="connector" marker-end="url(#arrow)"/>
+  <path class="flow" d="M194 210 L246 210"/>
+
+  <path d="M396 210 L448 210" class="connector" marker-end="url(#arrow)"/>
+  <path class="flow" d="M396 210 L448 210"/>
+
+  <path d="M644 210 L696 210" class="connector" marker-end="url(#arrow)"/>
+  <path class="flow-purple" d="M644 210 L696 210"/>
+
+  <path d="M892 188 C922 180 922 148 952 140" class="connector" marker-end="url(#arrow)"/>
+  <path class="flow-orange" d="M892 188 C922 180 922 148 952 140"/>
+
+  <path d="M892 210 L952 210" class="connector" marker-end="url(#arrow)"/>
+  <path class="flow-orange" d="M892 210 L952 210"/>
+
+  <path d="M892 232 C922 240 922 272 952 280" class="connector" marker-end="url(#arrow)"/>
+  <path class="flow-orange" d="M892 232 C922 240 922 272 952 280"/>
+
+  <text x="220" y="198" class="edge-label">HTTPS</text>
+  <text x="422" y="198" class="edge-label">route</text>
+  <text x="670" y="198" class="edge-label">scoped context</text>
+  <text x="520" y="158" class="edge-label">authn • authz • tenant scope</text>
+
+  <!-- Clients -->
+  <g>
+    <rect x="44" y="170" width="150" height="80" rx="12" class="client"/>
+    <text x="119" y="204" text-anchor="middle" class="node-title">Clients</text>
+    <text x="119" y="224" text-anchor="middle" class="node-sub">Web apps • API consumers</text>
+  </g>
+
+  <!-- Edge Proxy -->
+  <g>
+    <rect x="246" y="170" width="150" height="80" rx="12" class="edge"/>
+    <text x="321" y="204" text-anchor="middle" class="node-title">Edge Proxy</text>
+    <text x="321" y="224" text-anchor="middle" class="node-sub">TLS • routing</text>
+  </g>
+
+  <!-- Gateway -->
+  <g>
+    <rect x="448" y="155" width="196" height="110" rx="14" class="edge pulse"/>
+    <text x="546" y="198" text-anchor="middle" class="node-title">Identity &amp; API Gateway</text>
+    <text x="546" y="220" text-anchor="middle" class="node-sub">Credentials • subscriptions • roles</text>
+    <text x="546" y="238" text-anchor="middle" class="node-sub">Tenant context injection • audit</text>
+  </g>
+
+  <!-- Core services -->
+  <g>
+    <rect x="696" y="155" width="196" height="110" rx="14" class="service pulse"/>
+    <text x="794" y="196" text-anchor="middle" class="node-title">Core Services &amp; Bridge</text>
+    <text x="794" y="217" text-anchor="middle" class="node-sub">Outbound API • Extension • Meta Cloud</text>
+    <text x="794" y="235" text-anchor="middle" class="node-sub">Chatbot &amp; Inbox • Files • Go Bridge</text>
+  </g>
+
+  <!-- Data and external -->
+  <g>
+    <rect x="952" y="112" width="204" height="56" rx="12" class="data"/>
+    <text x="1054" y="136" text-anchor="middle" class="node-title">Dual Redis</text>
+    <text x="1054" y="154" text-anchor="middle" class="node-sub">Broker • Cache / PubSub</text>
+  </g>
+  <g>
+    <rect x="952" y="182" width="204" height="56" rx="12" class="data"/>
+    <text x="1054" y="206" text-anchor="middle" class="node-title">Pooled PostgreSQL</text>
+    <text x="1054" y="224" text-anchor="middle" class="node-sub">Core cluster • Chatbot DB</text>
+  </g>
+  <g>
+    <rect x="952" y="252" width="204" height="56" rx="12" class="external"/>
+    <text x="1054" y="276" text-anchor="middle" class="node-title">Meta Cloud API</text>
+    <text x="1054" y="294" text-anchor="middle" class="node-sub">Templates • webhooks • signup</text>
+  </g>
+
+  <text x="44" y="384" class="footer">Conceptual architecture • ports, network names, credentials, and internal identifiers are intentionally abstracted.</text>
+  <text x="1156" y="384" text-anchor="end" class="footer">WHSender public showcase</text>
+</svg>

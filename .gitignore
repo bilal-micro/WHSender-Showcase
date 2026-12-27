@@ -1,0 +1,44 @@
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+secrets/
+.secrets
+
+# Source code and build artifacts are intentionally excluded
+*.py
+*.go
+*.ts
+*.tsx
+*.js
+*.jsx
+*.sh
+*.sql
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+__pycache__/
+node_modules/
+dist/
+build/
+coverage/
+vendor/
+
+# Keep only the curated showcase metadata JSON
+*.json
+!showcase/portfolio-meta.json
+
+# OS and editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Git internals are never part of the published artifact
+.git/
